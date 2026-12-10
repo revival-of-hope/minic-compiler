@@ -1,0 +1,26 @@
+name: minic-course
+services:
+  compiler:
+    build:
+      context: .
+      target: runtime
+    image: minic-course:1.0
+    user: "${MINIC_UID:-10001}:${MINIC_GID:-10001}"
+    working_dir: /workspace
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: true
+      - type: bind
+        source: ./out
+        target: /artifacts
+    read_only: true
+    tmpfs:
+      - /tmp:exec,mode=1777,size=536870912
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    stdin_open: true
+    command: [stage]
