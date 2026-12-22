@@ -1,1 +1,0 @@
-AC00 PASS: sections=5, rules=10, AC=11, checklist=11
