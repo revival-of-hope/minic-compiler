@@ -14,7 +14,7 @@ docker compose up -d --build web
 
 推荐先选「表达式」逐步查看产物，再选「完整演示」，输入 `5`，连续点击四次完成词法、语法、IR、编译运行，输出为 `15`、`120`、`1`。修改源码、输入或优化级别后从词法阶段重新开始。停止网页：`docker compose stop web`。有 Python 的环境也可运行 `python -B -m minic.web`；运行机器程序还需 clang 与链接环境。
 
-详细说明见 [网页运行与复核](doc/task1/runbook.md)，界面见 [演示截图](doc/task1/evidence/step-ast.png)。
+
 
 ## 使用 Docker
 
@@ -43,20 +43,3 @@ docker compose run --rm -T compiler compile examples/demo.mc --stop-after ir
 ```
 
 源代码位于只读 `/workspace`，生成物写到 `/artifacts`。`compile` 使用 `generate` 生成的前端，`demo` 自动完成全流程。退出码 0 成功，1 源程序错误，2 用法/规则/路径错误，3 后端错误。默认 `docker compose run --rm -T compiler` 检查当前交付阶段。
-
-
-## 正式文档与验证
-
-- [程序设计文档（Word）](doc/Program_Design.docx)（历史旧版 PDF 已归档至 `doc/task2/source/Program_Design-20261220.pdf`）。
-- [答辩演示文稿（PPT）](doc/minic-compiler-答辩PPT.pptx)（16 页，三人主体汇报 + 一人四步实机演示）。
-- [网页与 91 项完整回归记录](doc/task1/checklist.md)；[报告验收记录](doc/task2/checklist.md)。
-- [期末要求复核与待补材料](doc/task1/requirements-review.md)。
-- [来源与 AI 使用说明](SOURCE_BASELINE.md)。
-
-
-
-## 语言范围
-
-仅支持课程 mini-C 文法与 // 注释；没有函数、数组、逻辑运算或一元负号。变量先声明后使用，整数为 i32，未初始化变量置零，加减乘按 32 位回绕。语法错误只报告第一个；不检查除零、INT_MIN/-1 或非法 read 输入等运行时错误。
-
-生成器在写入前检查输入/输出重名、符号链接、硬链接及目录冲突，冲突退出 2 并保留输入。mini-C 驱动同样保护源程序和所选分析器。Python 标准库是业务代码的全部 Python 依赖；系统编译依赖由 Docker 隔离。
