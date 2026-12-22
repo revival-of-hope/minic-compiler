@@ -28,16 +28,6 @@ docker compose run --rm -T compiler test
 
 最后三行是 `15`、`120`、`1`。第一次构建需要联网；命令行 compiler 容器禁用网络，web 服务向宿主回环地址发布端口。镜像包含 Python 3.13.7 和 clang-16，使用非 root 用户，源码只读挂载；命令行产物保存到宿主 `out/`，网页产物通过「导出结果」保存。普通源码变化不用重建镜像，Python 服务代码变化需重启 web。
 
-Linux 宿主先创建输出目录并映射当前用户：
-
-```bash
-mkdir -p out
-MINIC_UID=$(id -u) MINIC_GID=$(id -g) docker compose run --rm -T compiler test
-printf '5\n' | MINIC_UID=$(id -u) MINIC_GID=$(id -g) docker compose run --rm -T compiler demo
-```
-
-Docker 生成的是 Linux 可执行文件，应在容器中运行。
-
 ## 查看产物和分阶段运行
 
 - `out/frontend/report.html`：正规式、自动机状态数、FIRST、LR(1) 项目与 ACTION/GOTO、冲突报告。
